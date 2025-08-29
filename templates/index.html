@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Blockchain Digital Notary</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/normalize/8.0.1/normalize.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Blockchain Digital Notary System</h1>
+            <p>Securely timestamp and verify your digital documents using a custom blockchain.</p>
+        </header>
+
+        <!-- Flash Messages -->
+        {% with messages = get_flashed_messages(with_categories=true) %}
+            {% if messages %}
+                <div class="flash-messages">
+                {% for category, message in messages %}
+                    <div class="alert alert-{{ category }}">{{ message }}</div>
+                {% endfor %}
+                </div>
+            {% endif %}
+        {% endwith %}
+
+        <div class="card-container">
+            <!-- Notarize Card -->
+            <div class="card">
+                <h2>1. Notarize a Document</h2>
+                <p>Upload a file to generate its cryptographic hash and store it permanently in a new blockchain block. This creates an immutable proof of existence.</p>
+                <form action="{{ url_for('index') }}" method="post" enctype="multipart/form-data">
+                    <div class="form-group">
+                        <label for="file-upload">Choose a file to notarize:</label>
+                        <input type="file" id="file-upload" name="file" required>
+                    </div>
+                    <button type="submit" class="btn btn-primary">Notarize File</button>
+                </form>
+            </div>
+
+            <!-- Verify Card -->
+            <div class="card">
+                <h2>2. Verify a Document</h2>
+                <p>Upload a document to re-calculate its hash and check if an identical hash exists on the blockchain. This confirms the document's authenticity and timestamp.</p>
+                <form action="{{ url_for('verify') }}" method="post" enctype="multipart/form-data">
+                    <div class="form-group">
+                        <label for="file-verify">Choose a file to verify:</label>
+                        <input type="file" id="file-verify" name="file" required>
+                    </div>
+                    <button type="submit" class="btn btn-secondary">Verify File</button>
+                </form>
+            </div>
+        </div>
+
+        <footer>
+            <a href="{{ url_for('get_chain') }}" target="_blank" class="view-chain-link">View Blockchain Data (JSON)</a>
+        </footer>
+    </div>
+</body>
+</html>

@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Verification Result</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/normalize/8.0.1/normalize.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Verification Result</h1>
+        </header>
+
+        {% if result %}
+            <div class="card result-card alert-{{ result.status }}">
+                <h2>{{ result.message }}</h2>
+                <div class="result-details">
+                    <p><strong>File Name:</strong> {{ result.filename }}</p>
+                    <p><strong>File Hash (SHA-256):</strong> <span class="hash-text">{{ result.file_hash }}</span></p>
+                    {% if result.status == 'success' %}
+                        <p><strong>Notarized On:</strong> {{ result.timestamp }}</p>
+                        <p><strong>Block Index:</strong> #{{ result.block_index }}</p>
+                    {% endif %}
+                </div>
+            </div>
+        {% else %}
+            <div class="card result-card alert-warning">
+                <h2>No result to display.</h2>
+                <p>Something went wrong during the verification process.</p>
+            </div>
+        {% endif %}
+        
+        <footer>
+            <a href="{{ url_for('index') }}" class="btn btn-primary">Back to Notary</a>
+        </footer>
+    </div>
+</body>
+</html>
